@@ -1,0 +1,125 @@
+
+body {
+    background-color: #fdffe9; 
+    margin: 0; padding: 0; height: 100vh;
+    display: flex; flex-direction: column; overflow: hidden;
+    font-family: Arial, Helvetica, sans-serif; 
+}
+
+.background-main {
+    position: fixed; inset: 0;
+    background-image: url("backsept.png");
+    background-repeat: repeat;
+    background-position: 30px 30px;
+    z-index: 0;
+    transition: opacity 0.6s ease;
+}
+
+/* (info) survol */
+body.info-active .background-main,
+body.info-active .texture {
+    opacity: 0 !important;
+}
+
+/* grandes lettres 30% */
+body.info-active #canvas-area {
+    opacity: 0.3 !important;
+    filter: none !important;
+    pointer-events: none;
+}
+
+/* cache du fond */
+body.info-active .buttons-top, 
+body.info-active .text-bottom, 
+body.info-active .footer-grid {
+    opacity: 0.02;
+    filter: blur(2px);
+    pointer-events: none;
+}
+
+/* botons HAUT */
+.buttons-top {
+    display: flex; gap: 180px; justify-content: center;
+    position: fixed; top: 40px; left: 0; right: 0; z-index: 100;
+    transition: opacity 0.5s ease;
+}
+
+.buttons-top button {
+    background: none; border: none; cursor: pointer;
+    font-family: Arial, sans-serif; font-size: 13px; color: #999999;
+    padding: 0 0 5px 0; position: relative; transition: color 0.2s ease;
+    display: flex; align-items: center;
+}
+
+.buttons-top button:hover, .buttons-top button.active { color: #000; }
+.buttons-top button.active::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 1px; background-color: #000;
+}
+
+.symbol-fix { display: inline-flex; align-items: center; justify-content: center; line-height: 0; margin-left: 5px; height: 13px; }
+.dot-fix { font-size: 18px; line-height: 0; display: inline-block; padding: 0 2px; transform: translateY(1px); }
+
+
+
+
+#canvas-area {
+    position: fixed; top: 80px; bottom: 220px; left: 40px; right: 40px;
+    display: flex; align-items: center; justify-content: center; z-index: 10;
+    overflow: visible; transition: opacity 0.6s ease, filter 0.6s ease;
+}
+
+#svgOutput { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+#svgOutput svg { max-width: none; max-height: none; }
+
+
+
+/* phrase BAS */
+.text-bottom { position: fixed; bottom: 140px; left: 0; right: 0; z-index: 20; pointer-events: none; transition: opacity 0.5s ease; }
+.small-text { font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.6; max-width: 600px; margin: 0 auto; text-align: center; color: #000; opacity: 0.8; }
+
+
+/* footer */
+.ui-footer { position: fixed; bottom: 50px; left: 0; right: 0; z-index: 100; display: flex; justify-content: center; align-items: flex-end; }
+.footer-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 60px; width: 1100px; transition: opacity 0.5s ease; }
+.label-style { display: block; font-family: Arial, sans-serif; font-size: 13px; color: #333; margin-bottom: 12px; }
+
+.info-trigger {
+    position: absolute; right: 40px; bottom: 0;
+    font-family: Arial, sans-serif; font-size: 13px; color: #999999;
+    cursor: pointer; transition: color 0.2s; pointer-events: auto;
+    z-index: 110;
+}
+.info-trigger:hover { color: #000; }
+
+
+/* OVERLAY info */
+#info-overlay {
+    position: fixed; inset: 0; z-index: 50;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; visibility: hidden;
+    transition: opacity 0.6s ease, visibility 0.6s;
+    pointer-events: none;
+}
+
+body.info-active #info-overlay { opacity: 1; visibility: visible; }
+
+.info-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.5fr; 
+    gap: 80px;
+    max-width: 1200px;
+    padding: 0 40px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #000;
+}
+.info-col em { font-style: italic; }
+
+
+
+input[type="range"] { -webkit-appearance: none; width: 100%; height: 4px; background: #afafaf; border-radius: 10px; outline: none; }
+input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 6px; height: 18px; background: #afafaf; border-radius: 3px; cursor: pointer; }
+.color-input { -webkit-appearance: none; appearance: none; width: 100%; height: 14px; background: linear-gradient(to right, #ff0000, #ff7700, #ffff00, #00ff00, #0000ff, #8b00ff); border-radius: 20px; border: none; cursor: pointer; overflow: hidden; }
+.color-input::-webkit-color-swatch-wrapper { padding: 0; }
+.color-input::-webkit-color-swatch { border: none; opacity: 0; }
